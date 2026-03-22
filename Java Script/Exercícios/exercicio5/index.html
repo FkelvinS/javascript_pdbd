@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Curtidas</title>
+</head>
+
+<body>
+
+    <h2>Sistema de Curtidas</h2>
+
+    <!-- Campo para digitar o nome -->
+    <input type="text" id="nome" placeholder="Digite seu nome">
+
+    <!-- Botão Curtir -->
+    <button onclick="curtir()">Curtir</button>
+
+    <!-- Parágrafo onde aparecerá o resultado -->
+    <p id="resultado">Ninguém curtiu</p>
+
+<script>
+
+    // Array que guarda os nomes
+    let listaCurtidas = [];
+
+    // Função chamada quando clicar no botão
+    function curtir() {
+
+        // Pega o nome digitado
+        let nomeDigitado = document.getElementById("nome").value;
+
+        // Verifica se o campo está vazio
+        if (nomeDigitado === "") {
+            alert("Digite um nome!");
+            return;
+        }
+
+        // Verifica se o nome já está na lista
+        if (!listaCurtidas.includes(nomeDigitado)) {
+            listaCurtidas.push(nomeDigitado);
+        }
+
+        // Atualiza o texto do parágrafo
+        atualizarTexto();
+
+        // Limpa o campo
+        document.getElementById("nome").value = "";
+    }
+
+
+    // Função que atualiza o texto final
+    function atualizarTexto() {
+
+        let quantidade = listaCurtidas.length;
+
+        let textoFinal = "";
+
+        if (quantidade === 0) {
+            textoFinal = "Ninguém curtiu";
+        }
+
+        else if (quantidade === 1) {
+            textoFinal =
+                listaCurtidas[0] + " curtiu";
+        }
+
+        else if (quantidade === 2) {
+            textoFinal =
+                listaCurtidas[0] + " e " +
+                listaCurtidas[1] + " curtiram";
+        }
+
+        else {
+            textoFinal =
+                listaCurtidas[0] + ", " +
+                listaCurtidas[1] +
+                " e mais " +
+                (quantidade - 2) +
+                " pessoas curtiram";
+        }
+
+        document.getElementById("resultado").innerText = textoFinal;
+    }
+
+</script>
+
+</body>
+</html>

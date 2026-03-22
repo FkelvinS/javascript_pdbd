@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<title>Busca de Usuários GitHub</title>
+</head>
+
+<body>
+
+<h2>Buscar usuários no GitHub</h2>
+
+<!-- Campo de busca -->
+<input type="text" id="busca" placeholder="Digite um usuário">
+
+<!-- Botão -->
+<button onclick="buscarUsuarios()">
+Pesquisar
+</button>
+
+<!-- Lista onde aparecerão os resultados -->
+<ul id="listaUsuarios"></ul>
+
+<script>
+
+// Função chamada ao clicar no botão
+function buscarUsuarios() {
+
+    // Pega o texto digitado
+    let textoBusca =
+    document.getElementById("busca").value;
+
+    // Se estiver vazio
+    if (textoBusca === "") {
+
+        alert("Digite algo para pesquisar!");
+        return;
+
+    }
+
+    // URL da API do GitHub
+    let url =
+    "https://api.github.com/search/users?q=" +
+    textoBusca;
+
+    // Faz a requisição
+    fetch(url)
+
+    .then(function(resposta) {
+
+        return resposta.json();
+
+    })
+
+    .then(function(dados) {
+
+        mostrarUsuarios(dados);
+
+    })
+
+    .catch(function(erro) {
+
+        console.log("Erro:", erro);
+
+    });
+
+}
+
+
+
+// Função que mostra usuários na tela
+function mostrarUsuarios(dados) {
+
+    let lista =
+    document.getElementById("listaUsuarios");
+
+    // Limpa lista anterior
+    lista.innerHTML = "";
+
+    // Se não encontrou resultados
+    if (dados.items.length === 0) {
+
+        lista.innerHTML =
+        "<li>Não foram encontrados usuários para esta pesquisa</li>";
+
+        return;
+
+    }
+
+    // Percorre os usuários
+    dados.items.forEach(function(usuario) {
+
+        let item =
+        document.createElement("li");
+
+        item.innerHTML =
+        "<img src='" + usuario.avatar_url +
+        "' width='40'> " +
+        usuario.login;
+
+        lista.appendChild(item);
+
+    });
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Lista de Curtidas</title>
+</head>
+
+<body>
+
+<h2>Sistema de Curtidas</h2>
+
+<!-- Campo de texto -->
+<input type="text" id="nome" placeholder="Digite seu nome">
+
+<!-- Botão Curtir -->
+<button onclick="curtir()">Curtir</button>
+
+<!-- Botão Limpar -->
+<button onclick="limpar()">Limpar</button>
+
+<!-- Resultado -->
+<p id="resultado">Ninguém curtiu</p>
+
+<script>
+
+// Carrega dados salvos no localStorage
+let listaCurtidas =
+JSON.parse(localStorage.getItem("curtidas")) || [];
+
+// Atualiza texto ao abrir a página
+atualizarTexto();
+
+
+// Função Curtir
+function curtir() {
+
+    let nomeDigitado =
+    document.getElementById("nome").value;
+
+    if (nomeDigitado === "") {
+        alert("Digite um nome!");
+        return;
+    }
+
+    // Verifica se já existe
+    if (!listaCurtidas.includes(nomeDigitado)) {
+
+        listaCurtidas.push(nomeDigitado);
+
+        // Salva no localStorage
+        localStorage.setItem(
+            "curtidas",
+            JSON.stringify(listaCurtidas)
+        );
+    }
+
+    atualizarTexto();
+
+    document.getElementById("nome").value = "";
+}
+
+
+// Atualiza o texto
+function atualizarTexto() {
+
+    let quantidade = listaCurtidas.length;
+
+    let textoFinal = "";
+
+    if (quantidade === 0) {
+
+        textoFinal = "Ninguém curtiu";
+
+    }
+
+    else if (quantidade === 1) {
+
+        textoFinal =
+        listaCurtidas[0] + " curtiu";
+
+    }
+
+    else if (quantidade === 2) {
+
+        textoFinal =
+        listaCurtidas[0] + " e " +
+        listaCurtidas[1] +
+        " curtiram";
+
+    }
+
+    else {
+
+        textoFinal =
+        listaCurtidas[0] + ", " +
+        listaCurtidas[1] +
+        " e mais " +
+        (quantidade - 2) +
+        " pessoas curtiram";
+
+    }
+
+    document.getElementById("resultado").innerText =
+    textoFinal;
+}
+
+
+// Função Limpar
+function limpar() {
+
+    listaCurtidas = [];
+
+    localStorage.removeItem("curtidas");
+
+    atualizarTexto();
+
+}
+
+</script>
+
+</body>
+</html>

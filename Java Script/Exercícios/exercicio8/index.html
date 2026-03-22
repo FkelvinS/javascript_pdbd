@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<title>Lista de Tarefas</title>
+
+<style>
+
+/* Estilo básico */
+
+body {
+    font-family: Arial;
+    padding: 20px;
+}
+
+input {
+    padding: 8px;
+}
+
+button {
+    padding: 8px;
+    margin-left: 5px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    margin-top: 10px;
+}
+
+/* Tarefa concluída */
+
+.concluida {
+    text-decoration: line-through;
+    color: gray;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Lista de Tarefas</h2>
+
+<!-- Campo de texto -->
+<input type="text"
+id="descricao"
+placeholder="Digite uma tarefa">
+
+<!-- Botão adicionar -->
+<button onclick="adicionarTarefa()">
+Adicionar
+</button>
+
+<!-- Lista -->
+<ul id="listaTarefas"></ul>
+
+<script>
+
+/*
+Carrega tarefas salvas
+Cada tarefa será um objeto:
+
+{
+ descricao: "Estudar JS",
+ status: false
+}
+*/
+
+let tarefas =
+JSON.parse(
+localStorage.getItem("tarefas")
+) || [];
+
+
+// Mostra tarefas ao abrir
+renderizarTarefas();
+
+
+
+
+// Função adicionar tarefa
+function adicionarTarefa() {
+
+    let campo =
+    document.getElementById("descricao");
+
+    let texto =
+    campo.value;
+
+    if (texto === "") {
+
+        alert("Digite uma tarefa!");
+        return;
+
+    }
+
+    let novaTarefa = {
+
+        descricao: texto,
+        status: false
+
+    };
+
+    tarefas.push(novaTarefa);
+
+    salvarLocalStorage();
+
+    renderizarTarefas();
+
+    campo.value = "";
+
+}
+
+
+
+
+// Renderiza lista
+function renderizarTarefas() {
+
+    let lista =
+    document.getElementById("listaTarefas");
+
+    lista.innerHTML = "";
+
+    tarefas.forEach(function(tarefa, indice) {
+
+        let li =
+        document.createElement("li");
+
+
+
+        // Checkbox
+        let checkbox =
+        document.createElement("input");
+
+        checkbox.type = "checkbox";
+
+        checkbox.checked =
+        tarefa.status;
+
+
+
+        checkbox.onclick = function() {
+
+            alterarStatus(indice);
+
+        };
+
+
+
+        // Texto
+        let span =
+        document.createElement("span");
+
+        span.innerText =
+        tarefa.descricao;
+
+
+
+        // Se concluída
+        if (tarefa.status) {
+
+            span.classList.add("concluida");
+
+        }
+
+
+
+        // Botão excluir
+        let botaoExcluir =
+        document.createElement("button");
+
+        botaoExcluir.innerText =
+        "Excluir";
+
+        botaoExcluir.onclick =
+        function() {
+
+            excluirTarefa(indice);
+
+        };
+
+
+
+        li.appendChild(checkbox);
+
+        li.appendChild(span);
+
+        li.appendChild(botaoExcluir);
+
+        lista.appendChild(li);
+
+    });
+
+}
+
+
+
+
+// Alterar status
+function alterarStatus(indice) {
+
+    tarefas[indice].status =
+    !tarefas[indice].status;
+
+    salvarLocalStorage();
+
+    renderizarTarefas();
+
+}
+
+
+
+
+// Excluir tarefa
+function excluirTarefa(indice) {
+
+    tarefas.splice(indice, 1);
+
+    salvarLocalStorage();
+
+    renderizarTarefas();
+
+}
+
+
+
+
+// Salvar no localStorage
+function salvarLocalStorage() {
+
+    localStorage.setItem(
+        "tarefas",
+        JSON.stringify(tarefas)
+    );
+
+}
+
+</script>
+
+</body>
+
+</html>
